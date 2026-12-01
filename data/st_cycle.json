@@ -2,7 +2,7 @@
     "version": 0.6,
     "generator": "Overpass API 0.7.62 7c32a7d5",
     "osm3s": {
-        "timestamp_osm_base": "2026-11-13T20:59:58Z",
+        "timestamp_osm_base": "2026-11-28T21:15:59Z",
         "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
     },
     "source": "https://armd-01.sakura.ne.jp/api/interpreter",
@@ -2365,35 +2365,6 @@
                 "gbfs:system_id": "hellocycling",
                 "name": "庄内マンション",
                 "name:ja": "庄内マンション",
-                "network": "HELLO CYCLING",
-                "network:ja": "ハローサイクリング",
-                "network:wikidata": "Q91231927"
-            }
-        },
-        {
-            "type": "node",
-            "id": 13720154947,
-            "lat": 34.7321081,
-            "lon": 135.4729365,
-            "timestamp": "2026-04-10T06:53:57Z",
-            "version": 1,
-            "changeset": 181129271,
-            "user": "okadatsuneo_import",
-            "uid": 12352917,
-            "tags": {
-                "addr:province": "大阪府",
-                "amenity": "bicycle_rental",
-                "authentication:app": "yes",
-                "brand": "HELLO CYCLING",
-                "brand:ja": "ハローサイクリング",
-                "brand:wikidata": "Q91231927",
-                "capacity": "3",
-                "contact:website": "https://www.hellocycling.jp",
-                "fee": "yes",
-                "gbfs:station_id": "24775",
-                "gbfs:system_id": "hellocycling",
-                "name": "阪急神崎川駅前",
-                "name:ja": "阪急神崎川駅前",
                 "network": "HELLO CYCLING",
                 "network:ja": "ハローサイクリング",
                 "network:wikidata": "Q91231927"

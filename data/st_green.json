@@ -2,7 +2,7 @@
     "version": 0.6,
     "generator": "Overpass API 0.7.62 7c32a7d5",
     "osm3s": {
-        "timestamp_osm_base": "2026-11-11T21:07:21Z",
+        "timestamp_osm_base": "2026-11-28T21:15:59Z",
         "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
     },
     "source": "https://armd-01.sakura.ne.jp/api/interpreter",
@@ -59,28 +59,6 @@
             "timestamp": "2024-06-26T15:17:42Z",
             "version": 2,
             "changeset": 153208704,
-            "user": "Wish_F",
-            "uid": 6972989
-        },
-        {
-            "type": "node",
-            "id": 2966871821,
-            "lat": 34.7403526,
-            "lon": 135.5041613,
-            "timestamp": "2020-04-27T15:10:38Z",
-            "version": 2,
-            "changeset": 84206908,
-            "user": "Wish_F",
-            "uid": 6972989
-        },
-        {
-            "type": "node",
-            "id": 2966872570,
-            "lat": 34.7419631,
-            "lon": 135.5047939,
-            "timestamp": "2020-04-27T15:10:38Z",
-            "version": 2,
-            "changeset": 84206908,
             "user": "Wish_F",
             "uid": 6972989
         },
@@ -2429,17 +2407,6 @@
         },
         {
             "type": "node",
-            "id": 7454128591,
-            "lat": 34.7410593,
-            "lon": 135.5044565,
-            "timestamp": "2020-04-27T15:10:38Z",
-            "version": 1,
-            "changeset": 84206908,
-            "user": "Wish_F",
-            "uid": 6972989
-        },
-        {
-            "type": "node",
             "id": 8011472506,
             "lat": 34.7532827,
             "lon": 135.4951445,
@@ -3780,24 +3747,6 @@
             ],
             "tags": {
                 "barrier": "hedge",
-                "source": "Bing, 2011-4"
-            }
-        },
-        {
-            "type": "way",
-            "id": 293124984,
-            "timestamp": "2020-04-27T15:10:38Z",
-            "version": 2,
-            "changeset": 84206908,
-            "user": "Wish_F",
-            "uid": 6972989,
-            "nodes": [
-                2966871821,
-                7454128591,
-                2966872570
-            ],
-            "tags": {
-                "natural": "tree_row",
                 "source": "Bing, 2011-4"
             }
         },
