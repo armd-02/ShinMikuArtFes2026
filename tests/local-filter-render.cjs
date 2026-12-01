@@ -3,7 +3,7 @@ const fs = require('node:fs');
 const vm = require('node:vm');
 const calls = [];
 const stub = class {};
-const context = { console, Date, window: {navigator:{language:'ja'}},
+const context = { console, Date, clearTimeout() {}, window: {navigator:{language:'ja'}},
     Conf: {}, document:{getElementById:()=>null},
     IndoorControl:stub, Glottologist:class{get(key){return key;}}, Basic:stub, PoiStatusCont:stub,
     OverPassControl:stub, Maplibre:stub, GeoCont:stub, PoiCont:stub,
@@ -39,7 +39,6 @@ console.log('PASS: personal filters redraw existing data once without updateView
 vm.runInContext('this.searchList = listTable; this.searchArea = areaSearchController;', context);
 const queued = [], resized = [], searched = [];
 context.setTimeout = callback => queued.push(callback);
-context.clearTimeout = () => {};
 context.winCont = { sidebarSize: 1, setSidebar: mode => resized.push(mode) };
 context.searchList.filterKeyword = keyword => searched.push(keyword);
 context.searchArea.renderDisplayStatus = () => {};
@@ -60,6 +59,7 @@ assert.equal(searched.length, count);
 console.log('PASS: keyword search restores minimized lists and preserves normal/maximized sizes');
 
 // Date buttons switch to events, filter immediately, and expand the list while retaining the map.
+context.winCont.getSidebarDefaultHeightRatio = () => 0.5;
 context.winCont.setSidebar = (mode, ratio) => resized.push([mode, ratio]);
 context.Conf.eventDateFilter = { use: true, category: 'イベント' };
 context.list_category = { value: 'アート展示' };
@@ -87,7 +87,7 @@ for (const size of [1, 2, 3]) {
     assert.equal(context.searchList.eventDate, '');
     assert.equal(context.list_category.value, '', 'all offerings restores automatic category');
     assert.equal(context.list_keyword.value, '');
-    assert.deepEqual(resized, [['list', 0.35]], 'all offerings restores standard list height');
+    assert.deepEqual(resized, [['list', 0.5]], 'all offerings restores configured list height');
 }
 context.Conf.eventDateFilter.use = false;
 resized.length = 0;

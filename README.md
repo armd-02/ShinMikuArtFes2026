@@ -2,7 +2,7 @@
 
 コミュニティマップメーカーの現行システムに、新大阪・三国アートフェスマップ2025の設定と素材を移行した2026年度版です。
 
-- システム: [K-Sakanoshita/community_mapmaker](https://github.com/K-Sakanoshita/community_mapmaker)、取り込みコミット `197f367372950a46b973f3eb5889a42f8be0550f`
+- システム: [K-Sakanoshita/community_mapmaker](https://github.com/K-Sakanoshita/community_mapmaker)、取り込みコミット `b5414253b24acd8e1911ec860b68d1f07d1c7b1a`
 - 設定・既存データ・画像: [armd-02/shinmikuartfes2025](https://github.com/armd-02/shinmikuartfes2025)、取り込みコミット `2daa32c6c76d9dbe52edf632a73ac7a3c5db2a15`
 - 作成日: 2026年11月12日
 
