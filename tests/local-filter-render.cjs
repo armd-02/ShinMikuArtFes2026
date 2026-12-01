@@ -5,7 +5,7 @@ const calls = [];
 const stub = class {};
 const context = { console, Date, window: {navigator:{language:'ja'}},
     Conf: {}, document:{getElementById:()=>null},
-    IndoorControl:stub, Glottologist:stub, Basic:stub, PoiStatusCont:stub,
+    IndoorControl:stub, Glottologist:class{get(key){return key;}}, Basic:stub, PoiStatusCont:stub,
     OverPassControl:stub, Maplibre:stub, GeoCont:stub, PoiCont:stub,
     GoogleSpreadSheet:stub, NewsTicker:stub, HistoricalNewsController:stub,
     ChangeController:stub, AreaFeatureLinker:stub, ListActionButtons:stub,
@@ -39,6 +39,7 @@ console.log('PASS: personal filters redraw existing data once without updateView
 vm.runInContext('this.searchList = listTable; this.searchArea = areaSearchController;', context);
 const queued = [], resized = [], searched = [];
 context.setTimeout = callback => queued.push(callback);
+context.clearTimeout = () => {};
 context.winCont = { sidebarSize: 1, setSidebar: mode => resized.push(mode) };
 context.searchList.filterKeyword = keyword => searched.push(keyword);
 context.searchArea.renderDisplayStatus = () => {};
