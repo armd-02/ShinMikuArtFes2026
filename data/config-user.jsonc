@@ -1770,6 +1770,8 @@
         "image": true
     },
     "etc": {
+        "showVisited": true,
+        "showFavorite": true,
         "showPersonalMemo": false,
         "editModeSwitch": false,
         "localSave": "ShinMikuArtFes2026",

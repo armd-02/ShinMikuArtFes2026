@@ -1543,7 +1543,8 @@ class CMapMaker extends IndoorControl {
                         </details>`;
                     }
                     winCont.makeDetail({ title, message, append: Conf.menu.activities, menu: true, openid,
-                        timelineEntries: actlists, poi: { id: osmid, lnglat: osmobj.lnglat } });
+                        timelineEntries: actlists });
+                    winCont.showPoiStatusAt(osmid, osmobj.lnglat);
                     mapLibre.viewMiniMap(tags.country)
                     cMapMaker.changeMode("map")
                     this.detail = true
@@ -1595,7 +1596,6 @@ class CMapMaker extends IndoorControl {
             button.querySelector("i")?.classList.toggle("fa-solid", record[kind]);
             button.querySelector("i")?.classList.toggle("fa-regular", !record[kind]);
         }
-        winCont.syncPoiStatusMarker?.();
     }
 
     togglePoiStatus(id) {
@@ -1606,7 +1606,6 @@ class CMapMaker extends IndoorControl {
         button.querySelector("i").classList.toggle("fa-solid", pressed);
         button.querySelector("i").classList.toggle("fa-regular", !pressed);
         this.savePoiStatus(true);
-        winCont.syncPoiStatusMarker?.();
     }
 
     savePoiStatus(refreshMarkers = false) {
@@ -1631,7 +1630,7 @@ class CMapMaker extends IndoorControl {
         const mmap = document.getElementById("mini-map")
         const menu = document.getElementById("btnMenu")
         const detailMenu = document.getElementById("detailMenu")
-        if (Conf.etc.localSave && detailMenu.querySelector("#visited, #favorite, #visited-memo")) {
+        if (Conf.etc.localSave && (winCont.poiStatusMarker || detailMenu.querySelector("#visited, #favorite, #visited-memo"))) {
             this.savePoiStatus()
             cMapMaker.eventMoveMap()                            // アイコン表示を更新
         }
